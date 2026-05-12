@@ -1,74 +1,51 @@
-// Tooltip Code
+// Bootstrap Tooltips
 var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
 var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
     return new bootstrap.Tooltip(tooltipTriggerEl)
 });
 
-// Preloder Code
+// Preloader
 var preloder = document.getElementById("preloder");
 function preloder1() {
     preloder.style.display = 'none';
-};
+}
 
-// Slider Code
-$('.owl-carousel').owlCarousel({
-    loop: true,
-    margin: 10,
-    nav: true,
-    autoplay: true,
-    autoplayTimeout: 5000,
-    autoplaySpeed: 2000,
-    responsive: {
-        0: {
-            items: 1
-        },
-        600: {
-            items: 1
-        },
-        1000: {
-            items: 1
-        }
-    }
-});
-
-
-// Sticky Navbar Code
+// Sticky Navbar
 window.addEventListener('scroll', function () {
     var header = document.querySelector('header');
     header.classList.toggle('sticky', window.scrollY > 0);
-
-
 });
 
-//Barfiller js / Prograss Bar js
-
-
-
-$(document).ready(function () {
-
-
-    $('#bar1').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar2').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar3').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar4').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar5').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar6').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar7').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar8').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-    $('#bar9').barfiller({ barColor: 'rgb(1, 11, 19);', duration: 3000 });
-
-});
-
-
-
-//Type js codepen code
+// Typed.js
 new Typed('#typed', {
-    strings: ['Full Stack Web Developer', 'Front-end Designer', 'Back-end Developer', 'WordPrrss Theme Developer'],
+    strings: ['Full Stack Web Developer', 'Front-end Designer', 'Back-end Developer', 'WordPress Theme Developer'],
     typeSpeed: 140,
-    delaySpeed: 190,
     loop: true
 });
 
+// AOS (Animate On Scroll)
+AOS.init({ duration: 800, once: true });
 
+// Swiper - Testimonials
+new Swiper('.testimonial-swiper', {
+    loop: true,
+    autoplay: { delay: 5000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    slidesPerView: 1,
+});
 
-
+// Skill bar fill animation — triggers when the progress bar section scrolls into view
+var skillSection = document.querySelector('.prograss-bar');
+if (skillSection) {
+    var skillObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.skill-fill').forEach(function (bar) {
+                    bar.classList.add('animate');
+                });
+                skillObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    skillObserver.observe(skillSection);
+}

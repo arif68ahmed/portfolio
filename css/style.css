@@ -520,12 +520,12 @@ nav ul li a:hover::before{
 	padding: 0px 15%;
 	color: rgb(172, 170, 173);
 }
-.owl-nav{
-	display: none;
+/* Swiper Testimonials */
+.testimonial-swiper {
+	padding-bottom: 40px !important;
 }
-.owl-theme .owl-dots .owl-dot.active span, 
-.owl-theme .owl-dots .owl-dot:hover span {
-    background: #ffc045 !important;
+.swiper-pagination-bullet-active {
+	background: #ffc045 !important;
 }
 /* Testimonals Section CSS End From Here */
 /* Portfolio Section CSS Start From Here */
@@ -647,66 +647,56 @@ nav ul li a:hover::before{
 
 
 /* Skills Section CSS End From Here */
-/* Prograss Bar CSS Srart From Here */
-.prograss-bar{
+/* Progress Bar CSS Start From Here */
+.prograss-bar {
 	background-color: #1a1f25;
 }
-.p-bar{
+.p-bar {
 	width: 60%;
 	margin: auto;
 	padding: 100px 0px;
 }
-.p-bar h4{
+
+.skill-item {
+	margin-bottom: 22px;
+}
+.skill-header {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 7px;
+}
+.skill-name {
+	font-family: 'Open Sans', sans-serif;
+	font-size: 14px;
+	font-weight: 600;
 	color: #d6d3d3;
 }
-.barfiller {
-    width:100%;
-    height:18px;
-    background:#031129;
-    border:1px solid #030b11;
-    position:relative;
-    margin-bottom:20px;
-    box-shadow: inset 1px 4px 9px -6px rgba(0,0,0,.5); 
-    -moz-box-shadow: inset 1px 4px 9px -6px rgba(0,0,0,.5); 
+.skill-percent {
+	font-family: 'Open Sans', sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	color: #ffc045;
 }
-
-.barfiller .fill {
-    display:block;
-    position:relative;
-    width:0px;
-    height:100%;
-    background:#333;
-    z-index:1;
+.skill-track {
+	height: 8px;
+	background: #031129;
+	border: 1px solid #030b11;
+	border-radius: 4px;
+	overflow: hidden;
 }
-
-.barfiller .tipWrap {
-    display:none;
+.skill-fill {
+	height: 100%;
+	width: var(--pct);
+	background: linear-gradient(90deg, #015761, #ffc045);
+	border-radius: 4px;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-.barfiller .tip {
-    margin-top:-30px;
-    padding:2px 4px;
-    font-size:11px;
-    color:#fff;
-    left:0px;
-    position:absolute;
-    z-index:2;
-    background: #333;
-} 
-
-.barfiller .tip:after {
-    border:solid;
-    border-color:rgba(0,0,0,.8) transparent;
-    border-width:6px 6px 0 6px;
-    content:"";
-    display:block;
-    position:absolute;
-    left:9px;
-    top:100%;
-    z-index:9
+.skill-fill.animate {
+	transform: scaleX(1);
 }
-
-/* Prograss Bar CSS End From Here */
+/* Progress Bar CSS End From Here */
 /* Contact Me Section CSS Start From Here */
 .contact{
 	background-image: url('../image/background-4.jpg');
